@@ -142,6 +142,50 @@ class spell():
         self.range_b = binary_values[4]
         self.duration_b = binary_values[5]
 
+    def _build_adjacency(self, att_index):
+        k = att_index + 1
+        binary = self.binary_array[att_index]
+        n = self.n_pol
+        adj = np.zeros((n, n), dtype=int)
+        active = np.flatnonzero(binary)
+        targets = (active + k) % n
+        adj[active, targets] = 1
+        adj[targets, active] = 1
+        return adj
+
+    def get_connections(self, att_index=None):
+        """Return NxN adjacency matrix for the spell's connections.
+
+        Args:
+            att_index (int, optional): Attribute index (0 to n_att-1).
+                If None, returns union of all attributes.
+        """
+        if att_index is not None:
+            if not (0 <= att_index < self.n_att):
+                raise IndexError(f"att_index {att_index} out of range for {self.n_att} attributes")
+            return self._build_adjacency(att_index)
+        combined = np.zeros((self.n_pol, self.n_pol), dtype=int)
+        for i in range(self.n_att):
+            combined |= self._build_adjacency(i)
+        return combined
+
+    def get_binary_string(self, att_index=None, delimiter="|"):
+        """Return binary necklace representation as a string.
+
+        Args:
+            att_index (int, optional): Attribute index. If None, returns
+                all attributes joined by delimiter.
+            delimiter (str): Separator between attributes. Default "|".
+        """
+        if att_index is not None:
+            if not (0 <= att_index < self.n_att):
+                raise IndexError(f"att_index {att_index} out of range for {self.n_att} attributes")
+            return "".join(str(b) for b in self.binary_array[att_index])
+        return delimiter.join(
+            "".join(str(b) for b in self.binary_array[i])
+            for i in range(self.n_att)
+        )
+
     def draw(self,annotate = False,
              show_all_paths = False,
              savename = "output.png",
