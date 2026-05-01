@@ -67,6 +67,7 @@ There's a few things I want to add to this that should make life easier
 - [ ] add a dict returner to spell class
 - [ ] a spell json so that the attributes can be loaded (i.e. you could run `writer.py -<spell_name>` and get the output)
 
-- [ ] Functions for outputting the two parsable methods, one is the connections array and the other is the more standard binary string method
-    - I will add some detail about these but basically the connections array is a NxN array that has elements $N_{i,j}$. If points $i$ and $j$ are connected then element $N_{i,j}$ is 1, if not its 0. This is really useful for some things like encription and graph making so it's a useful form of the spell.
+- [x] Functions for outputting the two parsable methods, one is the connections array and the other is the more standard binary string method
+    - `spell.get_connections(att_index=None)` returns an NxN adjacency matrix. If points $i$ and $j$ are connected then element $N_{i,j}$ is 1, if not its 0. Pass an attribute index for a single attribute, or omit for the combined union. Useful for encryption and graph making.
+    - `spell.get_binary_string(att_index=None, delimiter="|")` returns the binary necklace data as a parsable string.
 - [ ] Compatibility with non-wizard systems too, or at least indications on how to use it
